@@ -1,236 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service — Sequel</title>
-    <meta name="description" content="Terms of Service for Sequel, governing the use of the media cataloging application and cloud synchronization services.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0F1115;
-            --card-bg: rgba(26, 29, 36, 0.75);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --text-main: #F3F4F6;
-            --text-muted: #9CA3AF;
-            --text-dim: #6B7280;
-            --accent: #A855F7;
-            --accent-glow: rgba(168, 85, 247, 0.35);
-            --secondary: #03DAC6;
-            --secondary-glow: rgba(3, 218, 198, 0.25);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.7;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 90% 80%, rgba(3, 218, 198, 0.08) 0%, transparent 45%);
-            background-attachment: fixed;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
-            padding: 4rem 1.5rem 6rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 3.5rem;
-        }
-
-        .logo-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.5rem 1.25rem;
-            background: rgba(168, 85, 247, 0.1);
-            border: 1px solid rgba(168, 85, 247, 0.25);
-            border-radius: 9999px;
-            margin-bottom: 1.5rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .logo-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-glow);
-        }
-
-        .logo-text {
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            color: var(--text-main);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.75rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #FFFFFF 0%, #E5E7EB 50%, #9CA3AF 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .last-updated {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-        }
-
-        .section-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 1.25rem;
-            padding: 2.25rem;
-            margin-bottom: 2rem;
-            backdrop-filter: blur(16px);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
-        }
-
-        h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            margin-bottom: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        h2::before {
-            content: '';
-            display: inline-block;
-            width: 4px;
-            height: 1.2em;
-            background: var(--accent);
-            border-radius: 2px;
-        }
-
-        p, li {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-        }
-
-        ul {
-            padding-left: 1.5rem;
-            margin-bottom: 1.25rem;
-        }
-
-        li {
-            margin-bottom: 0.5rem;
-        }
-
-        strong {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--card-border);
-            font-size: 0.85rem;
-            color: var(--text-dim);
-        }
-
-        footer a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        footer a:hover {
-            color: #C084FC;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service — Sequel</title>
+  <meta name="description" content="Terms of Service for Sequel, governing the use of the media cataloging application and cloud synchronization services.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="logo-badge">
-                <div class="logo-dot"></div>
-                <span class="logo-text">Sequel</span>
-            </div>
-            <h1>Terms of Service</h1>
-            <div class="last-updated">Effective Date: November 9, 2026</div>
-        </header>
+  <a class="skip" href="#main">Skip to content</a>
 
-        <section class="section-card">
-            <h2>1. Acceptance of Terms</h2>
-            <p>Welcome to <strong>Sequel</strong>. By downloading, installing, accessing, or using our mobile application and related web services, you agree to be bound by these Terms of Service. If you do not agree to these terms, please discontinue use of Sequel immediately.</p>
-        </section>
-
-        <section class="section-card">
-            <h2>2. Scope of Service & Permitted Use</h2>
-            <p>Sequel provides a private, personal media cataloging and rating system designed for tracking films and television series. Sequel is an informational tracking archive and personal discovery tool:</p>
-            <ul>
-                <li><strong>Tracking Only:</strong> Sequel does not stream, host, broadcast, or distribute copyrighted video or audio content.</li>
-                <li><strong>Personal Non-Commercial Use:</strong> The service is provided strictly for your personal, non-commercial media logging, collection organization, and taste discovery.</li>
-                <li><strong>Account Eligibility:</strong> You must be at least 13 years of age (or the minimum age of digital consent in your jurisdiction) to create a Sequel account.</li>
-            </ul>
-        </section>
-
-        <section class="section-card">
-            <h2>3. Third-Party Data & TMDB Attribution</h2>
-            <p>Media metadata, cast details, episode titles, posters, backdrops, and community vote averages displayed within Sequel are retrieved via The Movie Database (TMDB) API.</p>
-            <p><strong>TMDB Compliance Notice:</strong> This product uses the TMDB API but is not endorsed or certified by TMDB. Your use of TMDB metadata is subject to TMDB's Terms of Use.</p>
-        </section>
-
-        <section class="section-card">
-            <h2>4. User Content & Offline Ownership</h2>
-            <p>You retain full ownership of the data you author or record within Sequel, including ratings, written reviews, watchlist entries, Mount Rushmore selections, and custom tags:</p>
-            <ul>
-                <li><strong>Local-First Architecture:</strong> Your watch records are stored locally on your device in an SQLite database. When using Sequel in Guest Mode, data is retained solely on your hardware.</li>
-                <li><strong>Cloud Synchronization:</strong> If you sign in or create an account, your data is synchronized to our encrypted cloud infrastructure to enable multi-device access and backup.</li>
-                <li><strong>Portability:</strong> You may export your complete watch history at any time through our export utilities into open formats (Sequel JSON, Letterboxd CSV, Trakt JSON).</li>
-            </ul>
-        </section>
-
-        <section class="section-card">
-            <h2>5. Changes to These Terms</h2>
-            <p>We reserve the right to revise, update, or modify these Terms of Service at any time to accommodate changes in our services, system architecture, applicable laws, or third-party platform requirements. Whenever changes are made, the revised date at the top of this document will be updated.</p>
-            <p>If modifications are material or alter your rights or obligations, we will proactively notify users through an in-app notice, banner, or direct announcement. Continued use of the Sequel mobile application or web portal following notice of such updates constitutes your acceptance of the amended terms.</p>
-        </section>
-
-        <section class="section-card">
-            <h2>6. Disclaimer & Limitation of Liability</h2>
-            <p>Sequel is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express or implied. While Sequel incorporates robust offline caching, atomic Room transactions, and Last-Write-Wins synchronization, we cannot guarantee uninterrupted service or assume liability for data loss arising from device loss, operating system wipes, or hardware malfunction prior to cloud synchronization.</p>
-        </section>
-
-        <section class="section-card">
-            <h2>7. Contact & Support</h2>
-            <p>If you have any questions or feedback regarding these Terms of Service, please reach out to our team at <a href="mailto:contact.sequel.auth@gmail.com" style="color: #c084fc; font-weight: 600;">contact.sequel.auth@gmail.com</a>.</p>
-        </section>
-
-        <footer>
-            <p>&copy; 2026 Sequel. Built with integrity for cinema lovers.<br>
-            <a href="privacy.html">Privacy Policy</a> &bull; <a href="index.html">Web Portal</a> &bull; <a href="https://play.google.com/store/apps/details?id=dev.sequel.app">Google Play Store</a></p>
-        </footer>
+  <div class="top-banner">
+    <div class="container top-banner__inner">
+      <span class="top-banner__note">Android 8.0 and up</span>
+      <a class="top-banner__link" href="https://play.google.com/store/apps/details?id=dev.sequel.app" target="_blank" rel="noopener noreferrer">Google Play</a>
     </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="nav-brand" href="index.html" aria-label="Sequel home">
+        <svg class="nav-brand__mark" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+          <path d="M5 4h11v4h-3V6.5H8v5h8.5v2H5V4z" fill="currentColor"/>
+          <path d="M19 20H8v-4h3v1.5h5v-5H7.5v-2H19V20z" fill="currentColor"/>
+          <rect x="6" y="7" width="1.5" height="2" fill="currentColor"/>
+          <rect x="16.5" y="15" width="1.5" height="2" fill="currentColor"/>
+        </svg>
+        <span class="nav-brand__name">Sequel</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+
+      <nav aria-label="Primary">
+        <ul id="nav-menu" class="nav-links">
+          <li><a class="nav-link" href="index.html#ledger">Ledger</a></li>
+          <li><a class="nav-link" href="index.html#compare">Compare</a></li>
+          <li><a class="nav-link" href="index.html#features">Features</a></li>
+          <li><a class="nav-link" href="privacy.html">Privacy</a></li>
+          <li><a class="nav-link" href="terms.html" aria-current="page">Terms</a></li>
+          <li><a class="nav-link nav-link--action" href="https://play.google.com/store/apps/details?id=dev.sequel.app" target="_blank" rel="noopener noreferrer">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="prose-hero" aria-labelledby="terms-title">
+      <div class="container">
+        <h1 id="terms-title">Terms of Service</h1>
+        <p class="prose-hero__date">Effective Date: December 4, 2026</p>
+      </div>
+    </section>
+
+    <div class="container prose-layout">
+      <article class="prose-body">
+        <h2>1. Acceptance of Terms</h2>
+        <p>Welcome to <strong>Sequel</strong>. By downloading, installing, accessing, or using our mobile application and related web services, you agree to be bound by these Terms of Service. If you do not agree to these terms, please discontinue use of Sequel immediately.</p>
+
+        <h2>2. Scope of Service &amp; Permitted Use</h2>
+        <p>Sequel provides a private, personal media cataloging and rating system designed for tracking films and television series. Sequel is an informational tracking archive and personal discovery tool:</p>
+        <ul>
+          <li><strong>Tracking Only:</strong> Sequel does not stream, host, broadcast, or distribute copyrighted video or audio content.</li>
+          <li><strong>Personal Non-Commercial Use:</strong> The service is provided strictly for your personal, non-commercial media logging, collection organization, and taste discovery.</li>
+          <li><strong>Account Eligibility:</strong> You must be at least 13 years of age (or the minimum age of digital consent in your jurisdiction) to create a Sequel account.</li>
+        </ul>
+
+        <h2>3. Third-Party Data &amp; TMDB Attribution</h2>
+        <p>Media metadata, cast details, episode titles, posters, backdrops, and community vote averages displayed within Sequel are retrieved via The Movie Database (TMDB) API.</p>
+        <p><strong>TMDB Compliance Notice:</strong> This product uses the TMDB API but is not endorsed or certified by TMDB. Your use of TMDB metadata is subject to TMDB's Terms of Use.</p>
+
+        <h2>4. User Content &amp; Offline Ownership</h2>
+        <p>You retain full ownership of the data you author or record within Sequel, including ratings, written reviews, watchlist entries, Mount Rushmore selections, and custom tags:</p>
+        <ul>
+          <li><strong>Local-First Architecture:</strong> Your watch records are stored locally on your device in an SQLite database. Local tracking, statistics, and open-format backups remain free.</li>
+          <li><strong>Cloud Synchronization:</strong> With an active <strong>Sequel Pro</strong> membership, your signed-in library synchronizes across your Android devices via our encrypted cloud infrastructure.</li>
+          <li><strong>Portability:</strong> You may export your complete watch history at any time through our export utilities into open formats (Sequel JSON, Letterboxd CSV, Trakt ZIP, Standard CSV ZIP).</li>
+        </ul>
+
+        <h2>5. Sequel Pro Subscriptions &amp; Purchases</h2>
+        <p>Sequel offers optional paid memberships (<strong>Sequel Pro Monthly</strong>, <strong>Sequel Pro Annual</strong>, and <strong>Sequel Pro Lifetime</strong>) processed exclusively through Google Play Billing:</p>
+        <ul>
+          <li><strong>Auto-Renewal &amp; Trials:</strong> Subscriptions renew automatically through Google Play at the stated price unless canceled at least 24 hours before the end of the current billing period or free trial.</li>
+          <li><strong>Cancellation &amp; Management:</strong> You can manage or cancel your subscription anytime in <strong>Google Play → Payments &amp; subscriptions → Subscriptions</strong> (or via the <em>Manage in Google Play</em> shortcut inside Sequel).</li>
+          <li><strong>Refunds:</strong> Purchases and refunds are governed by Google Play's standard billing and refund policies.</li>
+        </ul>
+
+        <h2>6. Changes to These Terms</h2>
+        <p>We reserve the right to revise, update, or modify these Terms of Service at any time to accommodate changes in our services, system architecture, applicable laws, or third-party platform requirements. Whenever changes are made, the revised date at the top of this document will be updated.</p>
+        <p>If modifications are material or alter your rights or obligations, we will proactively notify users through an in-app notice, banner, or direct announcement. Continued use of the Sequel mobile application or web portal following notice of such updates constitutes your acceptance of the amended terms.</p>
+
+        <h2>7. Disclaimer &amp; Limitation of Liability</h2>
+        <p>Sequel is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express or implied. While Sequel incorporates robust offline caching, atomic Room transactions, and Last-Write-Wins synchronization, we cannot guarantee uninterrupted service or assume liability for data loss arising from device loss, operating system wipes, or hardware malfunction prior to cloud synchronization.</p>
+
+        <h2>8. Contact &amp; Support</h2>
+        <p>If you have any questions or feedback regarding these Terms of Service, please reach out to our team at <a href="mailto:contact.sequel.auth@gmail.com">contact.sequel.auth@gmail.com</a>.</p>
+      </article>
+
+      <aside class="prose-aside" aria-label="Document summary">
+        <div class="well">
+          <dl class="spec-dl">
+            <div class="spec-dl__row">
+              <dt>Document</dt>
+              <dd>Terms of Service</dd>
+            </div>
+            <div class="spec-dl__row">
+              <dt>Effective date</dt>
+              <dd>December 4, 2026</dd>
+            </div>
+            <div class="spec-dl__row">
+              <dt>Privacy policy</dt>
+              <dd><a href="privacy.html">Read Privacy Policy</a></dd>
+            </div>
+            <div class="spec-dl__row">
+              <dt>Support email</dt>
+              <dd><a href="mailto:contact.sequel.auth@gmail.com">contact.sequel.auth@gmail.com</a></dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon__inner">
+      <div class="colophon__main">
+        <div class="colophon__brand">Sequel</div>
+        <p class="colophon__text">Offline-first movie and TV tracking for Android. Uses the TMDB API for catalog metadata, not endorsed or certified by TMDB.</p>
+      </div>
+      <ul class="colophon__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=dev.sequel.app" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

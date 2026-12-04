@@ -1,130 +1,99 @@
-/**
- * Sequel Web Portal — Interactive Documentation & Visualizer
- */
-
 document.addEventListener('DOMContentLoaded', () => {
-    initArchitectureTabs();
-    initSchemaTabs();
-    initCopyButtons();
-    initSyncSimulator();
+  initMobileNav();
+  initLedgerTabs();
+  initUpNextToggles();
+  initRedPillScale();
 });
 
-/* ── Architecture Explorer Tabs ─────────────────────────────────── */
-function initArchitectureTabs() {
-    const tabBtns = document.querySelectorAll('.arch-tab-btn');
-    const panels = document.querySelectorAll('.arch-panel');
+function initMobileNav() {
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('nav-menu');
+  if (!toggle || !menu) return;
 
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-target');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    menu.classList.toggle('is-open', !open);
+  });
 
-            // Deactivate all
-            tabBtns.forEach(b => b.classList.remove('active'));
-            panels.forEach(p => p.classList.remove('active'));
-
-            // Activate clicked
-            btn.classList.add('active');
-            const targetPanel = document.getElementById(targetId);
-            if (targetPanel) {
-                targetPanel.classList.add('active');
-            }
-        });
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('is-open');
     });
+  });
 }
 
-/* ── Database Schema DDL Tabs ───────────────────────────────────── */
-function initSchemaTabs() {
-    const schemaBtns = document.querySelectorAll('.schema-tab-btn');
-    const schemaPanels = document.querySelectorAll('.schema-panel');
+function initLedgerTabs() {
+  const tabs = Array.from(document.querySelectorAll('.ledger-tab[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('.ledger-panel[role="tabpanel"]'));
+  if (!tabs.length || !panels.length) return;
 
-    schemaBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-schema-target');
-
-            schemaBtns.forEach(b => b.classList.remove('active'));
-            schemaPanels.forEach(p => p.classList.remove('active'));
-
-            btn.classList.add('active');
-            const targetPanel = document.getElementById(targetId);
-            if (targetPanel) {
-                targetPanel.classList.add('active');
-            }
-        });
+  const activate = (tab, moveFocus) => {
+    const targetId = tab.getAttribute('aria-controls');
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.setAttribute('tabindex', selected ? '0' : '-1');
     });
+    panels.forEach((p) => {
+      p.hidden = p.id !== targetId;
+    });
+    if (moveFocus) tab.focus({ preventScroll: true });
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab, false));
+    tab.addEventListener('keydown', (e) => {
+      let nextIndex = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIndex = 0;
+      else if (e.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex !== null) {
+        e.preventDefault();
+        activate(tabs[nextIndex], true);
+      }
+    });
+  });
 }
 
-/* ── Copy to Clipboard with Toast ───────────────────────────────── */
-function initCopyButtons() {
-    const copyBtns = document.querySelectorAll('.copy-btn');
-    const toast = document.getElementById('toast');
-
-    copyBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const targetSelector = btn.getAttribute('data-copy-target');
-            const codeElem = document.querySelector(targetSelector);
-
-            if (codeElem) {
-                const text = codeElem.innerText;
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast('Copied to clipboard!');
-                    btn.textContent = 'Copied!';
-                    setTimeout(() => {
-                        btn.textContent = 'Copy';
-                    }, 2000);
-                }).catch(() => {
-                    showToast('Failed to copy');
-                });
-            }
-        });
+function initUpNextToggles() {
+  document.querySelectorAll('.watch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      const next = !pressed;
+      btn.setAttribute('aria-pressed', String(next));
+      btn.textContent = next ? 'Watched' : 'Mark watched';
     });
+  });
 }
 
-function showToast(message) {
-    const toast = document.getElementById('toast');
-    if (!toast) return;
+function initRedPillScale() {
+  const slider = document.getElementById('redpill-range');
+  const readout = document.getElementById('redpill-score');
+  const tier = document.getElementById('redpill-tier');
+  if (slider && readout && tier) {
+    const labelFor = (val) => {
+      if (val >= 9.0) return 'Absolute Cinema';
+      if (val >= 7.5) return 'Visual Feast';
+      if (val >= 6.0) return 'Worth the Watch';
+      if (val >= 4.0) return 'Mixed Signals';
+      return 'Skip the Screening';
+    };
+    const update = () => {
+      const val = parseFloat(slider.value);
+      readout.textContent = `${val.toFixed(1)} / 10.0`;
+      tier.textContent = labelFor(val);
+    };
+    slider.addEventListener('input', update);
+    update();
+  }
 
-    toast.textContent = message;
-    toast.classList.add('show');
-
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 2500);
-}
-
-/* ── Sync Engine State Machine Simulator ────────────────────────── */
-function initSyncSimulator() {
-    const triggerBtn = document.getElementById('sim-trigger-btn');
-    const statusBadge = document.getElementById('sim-status-badge');
-    const logOutput = document.getElementById('sim-log-output');
-
-    if (!triggerBtn || !statusBadge || !logOutput) return;
-
-    triggerBtn.addEventListener('click', () => {
-        triggerBtn.disabled = true;
-        triggerBtn.textContent = 'Processing Sync...';
-
-        // Stage 1: Local write
-        statusBadge.textContent = 'PENDING_INSERT';
-        statusBadge.className = 'spec-value gold';
-        logOutput.innerHTML = '<span style="color:#FFD700">[T+0ms]</span> User tapped "Mark Watched". Row written to Room SQLite in 4ms.<br>';
-
-        // Stage 2: WorkManager enqueue
-        setTimeout(() => {
-            logOutput.innerHTML += '<span style="color:#A855F7">[T+20ms]</span> WorkManager enqueued SyncWatchedWorker (ExistingWorkPolicy.APPEND_OR_REPLACE).<br>';
-        }, 300);
-
-        // Stage 3: Network transmission
-        setTimeout(() => {
-            logOutput.innerHTML += '<span style="color:#60A5FA">[T+250ms]</span> Supabase PostgREST batch upsert dispatched with JWT bearer token.<br>';
-        }, 700);
-
-        // Stage 4: Cloud confirmation
-        setTimeout(() => {
-            statusBadge.textContent = 'SYNCED';
-            statusBadge.className = 'spec-value teal';
-            logOutput.innerHTML += '<span style="color:#03DAC6">[T+650ms]</span> HTTP 201 Created. UUID assigned. Local sync_status upgraded to SYNCED.<br>';
-            triggerBtn.disabled = false;
-            triggerBtn.textContent = 'Simulate Another Action';
-        }, 1400);
+  document.querySelectorAll('.chip-btn').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const active = chip.getAttribute('aria-pressed') === 'true';
+      chip.setAttribute('aria-pressed', String(!active));
     });
+  });
 }

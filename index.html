@@ -1,541 +1,424 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sequel — Modern Show & Movie Tracking for Android</title>
-    <meta name="description" content="Sequel is a modern, offline-first Android movie and TV show tracking app powered by Jetpack Compose, Room SQLite, Supabase cloud sync, and TMDB.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sequel: Offline-first movie and TV tracker for Android</title>
+  <meta name="description" content="Track movies and TV series on Android with sub-10 ms local speed, 1.0 to 10.0 Red Pill ratings, and private cloud sync.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Navigation -->
-    <header class="navbar">
-        <div class="container navbar-inner">
-            <a href="#" class="nav-brand">
-                <img src="assets/logo.jpg" alt="Sequel Logo" class="nav-logo" onerror="this.src='assets/playstore_icon.png'">
-                <span class="nav-title">Sequel</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#features" class="nav-link">Features</a></li>
-                <li><a href="#architecture" class="nav-link">Architecture</a></li>
-                <li><a href="#sync-engine" class="nav-link">Sync Engine</a></li>
-                <li><a href="#schema" class="nav-link">Database</a></li>
-                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
-                <li><a href="terms.html" class="nav-link">Terms</a></li>
-                <li>
-                    <a href="https://play.google.com/store/apps/details?id=dev.sequel.app" class="btn-nav" target="_blank" rel="noopener">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M3.609 1.814L13.793 12 3.61 22.186a2.38 2.38 0 01-.61-1.637V3.451c0-.623.23-1.196.61-1.637zM15.207 13.414l2.586 2.586-13.01 7.51 10.424-10.096zM15.207 10.586L4.783.49 17.793 8l-2.586 2.586zm1.414 1.414l3.19-1.842a1.8 1.8 0 010 3.116l-3.19-1.842a.5.5 0 010-.432z"/>
-                        </svg>
-                        Get App
-                    </a>
-                </li>
-            </ul>
+  <div class="top-banner">
+    <div class="container top-banner__inner">
+      <span class="top-banner__note">Android 8.0 and up</span>
+      <a class="top-banner__link" href="https://play.google.com/store/apps/details?id=dev.sequel.app" target="_blank" rel="noopener noreferrer">Google Play</a>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="nav-brand" href="index.html" aria-label="Sequel home">
+        <svg class="nav-brand__mark" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+          <path d="M5 4h11v4h-3V6.5H8v5h8.5v2H5V4z" fill="currentColor"/>
+          <path d="M19 20H8v-4h3v1.5h5v-5H7.5v-2H19V20z" fill="currentColor"/>
+          <rect x="6" y="7" width="1.5" height="2" fill="currentColor"/>
+          <rect x="16.5" y="15" width="1.5" height="2" fill="currentColor"/>
+        </svg>
+        <span class="nav-brand__name">Sequel</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+
+      <nav aria-label="Primary">
+        <ul id="nav-menu" class="nav-links">
+          <li><a class="nav-link" href="#ledger">Ledger</a></li>
+          <li><a class="nav-link" href="#compare">Compare</a></li>
+          <li><a class="nav-link" href="#features">Features</a></li>
+          <li><a class="nav-link" href="privacy.html">Privacy</a></li>
+          <li><a class="nav-link" href="terms.html">Terms</a></li>
+          <li><a class="nav-link nav-link--action" href="https://play.google.com/store/apps/details?id=dev.sequel.app" target="_blank" rel="noopener noreferrer">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__main">
+          <h1 id="hero-heading" class="hero__title">Your film and TV ledger, kept offline.</h1>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">
-                <span>Android 15 Ready &bull; Offline-First Architecture</span>
-            </div>
-            <h1 class="hero-title">Track What You Watch.<br>Never Lose Your Place.</h1>
-            <p class="hero-subtitle">
-                Sequel is a modern Android application engineered for people tired of spreadsheets, bloated ad trackers, and lost viewing progress. Instant local reads, intelligent background sync, and an authoritative media catalog.
-            </p>
-            <div class="hero-actions">
-                <a href="#architecture" class="btn-primary">Explore System Architecture</a>
-                <a href="#docs" class="btn-secondary">Technical Documentation</a>
-            </div>
-
-            <!-- Specs Matrix -->
-            <div class="spec-bar">
-                <div class="spec-item">
-                    <div class="spec-value accent">Sub-10ms</div>
-                    <div class="spec-label">UI Read Latency</div>
-                </div>
-                <div class="spec-item">
-                    <div class="spec-value teal">100%</div>
-                    <div class="spec-label">Offline Capability</div>
-                </div>
-                <div class="spec-item">
-                    <div class="spec-value gold">v17</div>
-                    <div class="spec-label">Room SQLite Schema</div>
-                </div>
-                <div class="spec-item">
-                    <div class="spec-value accent">Zero</div>
-                    <div class="spec-label">Ad Trackers / Telemetry</div>
-                </div>
-            </div>
+        <div class="hero__side">
+          <p class="lead hero__lead">Track watches and Red Pill ratings on Android in under 10&nbsp;ms.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=dev.sequel.app" target="_blank" rel="noopener noreferrer">Download on Google Play</a>
+            <a class="btn btn--quiet" href="#ledger">Try the ledger</a>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Core Capabilities</span>
-                <h2 class="section-title">Engineered Without Compromise</h2>
-                <p class="section-desc">Built using modern Android architecture components to ensure fluid performance, total reliability, and zero cloud lock-in.</p>
-            </div>
+    <section id="ledger" class="section section--ledger" aria-labelledby="ledger-heading">
+      <div class="container split">
+        <div class="split__text--4">
+          <h2 id="ledger-heading" class="section__head">One ledger for every watch.</h2>
+          <p class="lead section__lead">Switch views to test Sequel’s local queue, Red Pill scale, Top Four, and taste dossier.</p>
 
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon-wrap">⚡</div>
-                    <h3 class="feature-title">Offline-First SSOT</h3>
-                    <p class="feature-text">Room Database serves as the Single Source of Truth. The user interface never halts on network loading spinners; every screen renders cached records instantly.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon-wrap teal">🔄</div>
-                    <h3 class="feature-title">Pragmatic Cloud Sync</h3>
-                    <p class="feature-text">WorkManager orchestrates background delta sync to Supabase with exponential backoff and APPEND_OR_REPLACE protection against rapid interaction cancellations.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon-wrap">🎬</div>
-                    <h3 class="feature-title">Comprehensive Catalog</h3>
-                    <p class="feature-text">Deep integration with TMDB API v3 providing trending feeds, multi-search, air-date tracking, season-by-season breakdowns, and global CDN imagery.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon-wrap teal">📥</div>
-                    <h3 class="feature-title">Zero-Lockin Importers</h3>
-                    <p class="feature-text">Migrate your entire viewing history from TV Time CSV or Trakt JSON/CSV with streaming parsing, fuzzy title disambiguation, and background progress notifications.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon-wrap">🔒</div>
-                    <h3 class="feature-title">Row-Level Security</h3>
-                    <p class="feature-text">Cloud data isolation is enforced at the PostgreSQL kernel level via Supabase RLS. No advertising SDKs, no behavioral trackers, and full GDPR Right to Erasure.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon-wrap teal">🎨</div>
-                    <h3 class="feature-title">Pure Jetpack Compose</h3>
-                    <p class="feature-text">Declarative Material 3 design system with dark purple brand tokens, smooth shared-element transitions, and predictive back gestures.</p>
-                </div>
-            </div>
+          <div class="ledger-tabs" role="tablist" aria-label="Sequel app views">
+            <button class="ledger-tab" type="button" role="tab" id="tab-upnext" aria-controls="panel-upnext" aria-selected="true" tabindex="0">
+              <span>Up Next</span>
+              <span class="ledger-tab__hint">Series queue</span>
+            </button>
+            <button class="ledger-tab" type="button" role="tab" id="tab-redpill" aria-controls="panel-redpill" aria-selected="false" tabindex="-1">
+              <span>Red Pill</span>
+              <span class="ledger-tab__hint">1.0 to 10.0</span>
+            </button>
+            <button class="ledger-tab" type="button" role="tab" id="tab-topfour" aria-controls="panel-topfour" aria-selected="false" tabindex="-1">
+              <span>Top Four</span>
+              <span class="ledger-tab__hint">Mount Rushmore</span>
+            </button>
+            <button class="ledger-tab" type="button" role="tab" id="tab-dna" aria-controls="panel-dna" aria-selected="false" tabindex="-1">
+              <span>Cinephile DNA</span>
+              <span class="ledger-tab__hint">On device</span>
+            </button>
+          </div>
         </div>
+
+        <div class="split__proof--8">
+          <div class="sheet" data-slot="ledger" data-kind="product" data-alt="Sequel Screening Ledger showing Up Next queue, Red Pill rating sheet, Mount Rushmore Top Four, and Cinephile DNA">
+            <div class="ledger-panel" role="tabpanel" id="panel-upnext" aria-labelledby="tab-upnext">
+              <div class="sheet__head">
+                <h3 class="sheet__title">Screening vault</h3>
+                <span class="sheet__edition">Sample queue</span>
+              </div>
+              <table class="almanac-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Series</th>
+                    <th scope="col" class="num">Episode</th>
+                    <th scope="col" class="num">Runtime</th>
+                    <th scope="col" class="col-right">Log</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Series" class="almanac-table__name">Severance</td>
+                    <td data-label="Episode" class="num">S02 E04</td>
+                    <td data-label="Runtime" class="num">52 m</td>
+                    <td data-label="Log" class="col-right"><button class="watch-btn" type="button" aria-pressed="false">Mark watched</button></td>
+                  </tr>
+                  <tr>
+                    <td data-label="Series" class="almanac-table__name">Andor</td>
+                    <td data-label="Episode" class="num">S02 E06</td>
+                    <td data-label="Runtime" class="num">48 m</td>
+                    <td data-label="Log" class="col-right"><button class="watch-btn" type="button" aria-pressed="false">Mark watched</button></td>
+                  </tr>
+                  <tr>
+                    <td data-label="Series" class="almanac-table__name">Shogun</td>
+                    <td data-label="Episode" class="num">S01 E09</td>
+                    <td data-label="Runtime" class="num">61 m</td>
+                    <td data-label="Log" class="col-right"><button class="watch-btn" type="button" aria-pressed="true">Watched</button></td>
+                  </tr>
+                  <tr>
+                    <td data-label="Series" class="almanac-table__name">Dark</td>
+                    <td data-label="Episode" class="num">S03 E08</td>
+                    <td data-label="Runtime" class="num">73 m</td>
+                    <td data-label="Log" class="col-right"><button class="watch-btn" type="button" aria-pressed="false">Mark watched</button></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="sheet__caption">Sample screening list. Episode taps write straight to local storage without waiting on a network.</p>
+            </div>
+
+            <div class="ledger-panel" role="tabpanel" id="panel-redpill" aria-labelledby="tab-redpill" hidden>
+              <div class="sheet__head">
+                <h3 class="sheet__title">Red Pill scale</h3>
+                <span class="sheet__edition">Sample rating sheet</span>
+              </div>
+              <div class="redpill-stage">
+                <div class="redpill-readout">
+                  <span id="redpill-score" class="redpill-score num">9.5 / 10.0</span>
+                  <span id="redpill-tier" class="redpill-tier">Absolute Cinema</span>
+                </div>
+                <div class="redpill-slider-row">
+                  <label class="redpill-label" for="redpill-range">
+                    <span>Score a film or single season</span>
+                    <span class="num">0.5 steps</span>
+                  </label>
+                  <input id="redpill-range" class="redpill-range" type="range" min="1.0" max="10.0" step="0.5" value="9.5">
+                </div>
+                <div class="chip-group" role="group" aria-label="Emotional tags">
+                  <button class="chip-btn" type="button" aria-pressed="true">Absolute Cinema</button>
+                  <button class="chip-btn" type="button" aria-pressed="true">Visual Feast</button>
+                  <button class="chip-btn" type="button" aria-pressed="false">Mindfuck</button>
+                  <button class="chip-btn" type="button" aria-pressed="false">Heart-Pounding</button>
+                  <button class="chip-btn" type="button" aria-pressed="false">Comfort Watch</button>
+                </div>
+              </div>
+              <p class="sheet__caption">Television is scored per season so a strong opening run never averages out a weak finale.</p>
+            </div>
+
+            <div class="ledger-panel" role="tabpanel" id="panel-topfour" aria-labelledby="tab-topfour" hidden>
+              <div class="sheet__head">
+                <h3 class="sheet__title">Mount Rushmore</h3>
+                <span class="sheet__edition">Sample profile showcase</span>
+              </div>
+              <table class="almanac-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Slot</th>
+                    <th scope="col">Title</th>
+                    <th scope="col" class="num">Year</th>
+                    <th scope="col" class="num">Red Pill</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Slot">I</td>
+                    <td data-label="Title" class="almanac-table__name">Dune: Part Two</td>
+                    <td data-label="Year" class="num">2024</td>
+                    <td data-label="Red Pill" class="num">9.5</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Slot">II</td>
+                    <td data-label="Title" class="almanac-table__name">Blade Runner 2049</td>
+                    <td data-label="Year" class="num">2017</td>
+                    <td data-label="Red Pill" class="num">9.5</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Slot">III</td>
+                    <td data-label="Title" class="almanac-table__name">Arrival</td>
+                    <td data-label="Year" class="num">2016</td>
+                    <td data-label="Red Pill" class="num">9.0</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Slot">IV</td>
+                    <td data-label="Title" class="almanac-table__name">Parasite</td>
+                    <td data-label="Year" class="num">2019</td>
+                    <td data-label="Red Pill" class="num">9.5</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="sheet__caption">Sample Mount Rushmore. Pin four all-time movies and four all-time series to your profile.</p>
+            </div>
+
+            <div class="ledger-panel" role="tabpanel" id="panel-dna" aria-labelledby="tab-dna" hidden>
+              <div class="sheet__head">
+                <h3 class="sheet__title">Cinephile DNA</h3>
+                <span class="sheet__edition">Sample on-device dossier</span>
+              </div>
+              <dl class="spec-dl">
+                <div class="spec-dl__row">
+                  <dt>Primary obsession</dt>
+                  <dd>Science fiction and neo-noir, computed from local watch time</dd>
+                </div>
+                <div class="spec-dl__row">
+                  <dt>Top director</dt>
+                  <dd>Ranked strictly from films and seasons you marked watched</dd>
+                </div>
+                <div class="spec-dl__row">
+                  <dt>Hot takes</dt>
+                  <dd>Titles where your Red Pill score differs by two points from TMDB</dd>
+                </div>
+                <div class="spec-dl__row">
+                  <dt>Data boundary</dt>
+                  <dd>Synthesized on Android from local history with zero telemetry</dd>
+                </div>
+              </dl>
+              <p class="sheet__caption">Sample dossier. Every metric comes from your own watch table on the phone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Interactive Architecture Explorer -->
-    <section id="architecture" class="section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">System Architecture</span>
-                <h2 class="section-title">Clean Layered Architecture</h2>
-                <p class="section-desc">Strict separation of concerns across Presentation, Domain, Data, and Remote subsystems.</p>
-            </div>
-
-            <div class="arch-explorer">
-                <div class="arch-layers">
-                    <button class="arch-tab-btn active" data-target="arch-pres">
-                        Presentation
-                        <span>Jetpack Compose • MVI</span>
-                    </button>
-                    <button class="arch-tab-btn" data-target="arch-dom">
-                        Domain
-                        <span>Pure Kotlin • UseCases</span>
-                    </button>
-                    <button class="arch-tab-btn" data-target="arch-data">
-                        Data Layer
-                        <span>Room SQLite • WorkManager</span>
-                    </button>
-                    <button class="arch-tab-btn" data-target="arch-remote">
-                        Remote Services
-                        <span>TMDB v3 • Supabase</span>
-                    </button>
-                </div>
-
-                <div class="arch-content">
-                    <div id="arch-pres" class="arch-panel active">
-                        <h3>Presentation Layer (`dev.sequel.app.presentation`)</h3>
-                        <p style="color:var(--text-muted); margin: 0.75rem 0 1rem;">
-                            Composed entirely in declarative Jetpack Compose with Material 3 theming. ViewModels expose immutable <code>StateFlow</code> streams to Composables, ensuring Unidirectional Data Flow (UDF).
-                        </p>
-                        <div class="code-box">
-                            <div class="code-header">
-                                <span>DetailViewModel.kt (State Pattern)</span>
-                                <button class="copy-btn" data-copy-target="#code-pres">Copy</button>
-                            </div>
-                            <pre><code id="code-pres">// Observes Room Flow immediately without blocking UI on remote network
-val uiState: StateFlow&lt;DetailUiState&gt; = combine(
-    showRepository.getShowWithSeasons(showId),
-    watchedEpisodeRepository.getWatchedEpisodesForShow(showId),
-    reviewRepository.getReviewForShow(showId)
-) { show, watched, review ->
-    DetailUiState.Loaded(show, watched, review)
-}.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DetailUiState.Loading)</code></pre>
-                        </div>
-                    </div>
-
-                    <div id="arch-dom" class="arch-panel">
-                        <h3>Domain Layer (`dev.sequel.app.domain`)</h3>
-                        <p style="color:var(--text-muted); margin: 0.75rem 0 1rem;">
-                            Pure Kotlin business logic completely insulated from Android framework dependencies. Houses Use Cases, repository contracts, and the sealed <code>AppError</code> hierarchy.
-                        </p>
-                        <div class="code-box">
-                            <div class="code-header">
-                                <span>GetNextEpisodeUseCase.kt</span>
-                                <button class="copy-btn" data-copy-target="#code-dom">Copy</button>
-                            </div>
-                            <pre><code id="code-dom">class GetNextEpisodeUseCase @Inject constructor(
-    private val seasonRepository: SeasonRepository,
-    private val watchedEpisodeRepository: WatchedEpisodeRepository
-) {
-    suspend operator fun invoke(showId: Int): EpisodeEntity? {
-        val watched = watchedEpisodeRepository.getWatchedEpisodesList(showId)
-        val allEpisodes = seasonRepository.getAllEpisodesForShow(showId)
-        return allEpisodes.firstOrNull { ep ->
-            !watched.any { w -> w.seasonNumber == ep.seasonNumber && w.episodeNumber == ep.episodeNumber }
-        }
-    }
-}</code></pre>
-                        </div>
-                    </div>
-
-                    <div id="arch-data" class="arch-panel">
-                        <h3>Data Layer (`dev.sequel.app.data`)</h3>
-                        <p style="color:var(--text-muted); margin: 0.75rem 0 1rem;">
-                            Room Database (SQLite v17) serves as the Single Source of Truth (SSOT). Repository implementations coordinate local caching with background WorkManager uploads.
-                        </p>
-                        <div class="code-box">
-                            <div class="code-header">
-                                <span>SequelDatabase.kt (Schema v17 Definition)</span>
-                                <button class="copy-btn" data-copy-target="#code-data">Copy</button>
-                            </div>
-                            <pre><code id="code-data">@Database(
-    entities = [
-        ShowEntity::class, SeasonEntity::class, EpisodeEntity::class,
-        WatchedEpisodeEntity::class, WatchedMovieEntity::class,
-        ReviewEntity::class, RemoteKeys::class, WatchlistEntity::class,
-        TrendingShowEntity::class
-    ],
-    version = 17,
-    exportSchema = true
-)
-abstract class SequelDatabase : RoomDatabase() { ... }</code></pre>
-                        </div>
-                    </div>
-
-                    <div id="arch-remote" class="arch-panel">
-                        <h3>Remote Services Layer (`dev.sequel.app.data.remote`)</h3>
-                        <p style="color:var(--text-muted); margin: 0.75rem 0 1rem;">
-                            Coordinates communication with external APIs: Retrofit for TMDB v3 catalog queries and Ktor-based SupabaseClient for PostgreSQL storage and GoTrue authentication.
-                        </p>
-                        <div class="code-box">
-                            <div class="code-header">
-                                <span>SupabaseSyncService.kt (PostgREST Upsert)</span>
-                                <button class="copy-btn" data-copy-target="#code-remote">Copy</button>
-                            </div>
-                            <pre><code id="code-remote">suspend fun upsertWatchedMovie(dto: SupabaseWatchedMovieDto): String {
-    val result = supabaseClient.postgrest["watched_movies"]
-        .upsert(dto) {
-            onConflict = "user_id,tmdb_movie_id"
-            select(Columns.list("id"))
-        }
-        .decodeSingle&lt;SupabaseWatchedMovieDto&gt;()
-    return result.id ?: throw IllegalStateException("Supabase did not return an ID")
-}</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section id="compare" class="section section--wide-gap" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section__head-row">
+          <div class="section__head-col">
+            <h2 id="compare-heading" class="section__head">Local SQLite first, cloud second.</h2>
+          </div>
+          <p class="lead section__lead-col">Every tap lands on your phone before WorkManager syncs in the background.</p>
         </div>
+
+        <table class="almanac-table almanac-table--compare">
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">Typical tracker</th>
+              <th scope="col" class="num">Sequel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Capability" class="almanac-table__name">Local screen load</td>
+              <td data-label="Typical tracker">Waits on remote request</td>
+              <td data-label="Sequel" class="num is-highlight">&lt;&nbsp;10&nbsp;ms</td>
+            </tr>
+            <tr>
+              <td data-label="Capability" class="almanac-table__name">Offline tracking</td>
+              <td data-label="Typical tracker">Read-only or blank screen</td>
+              <td data-label="Sequel" class="num is-highlight">100%</td>
+            </tr>
+            <tr>
+              <td data-label="Capability" class="almanac-table__name">Ad networks</td>
+              <td data-label="Typical tracker">Third-party tracking SDKs</td>
+              <td data-label="Sequel" class="num is-highlight">0</td>
+            </tr>
+            <tr>
+              <td data-label="Capability" class="almanac-table__name">Red Pill ceiling</td>
+              <td data-label="Typical tracker">Whole stars</td>
+              <td data-label="Sequel" class="num is-highlight">10.0</td>
+            </tr>
+            <tr>
+              <td data-label="Capability" class="almanac-table__name">External importers</td>
+              <td data-label="Typical tracker">Manual re-entry</td>
+              <td data-label="Sequel" class="num is-highlight">3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- Sync Engine Interactive Simulation -->
-    <section id="sync-engine" class="section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Reliability Engineering</span>
-                <h2 class="section-title">Pragmatic Offline Sync Engine</h2>
-                <p class="section-desc">Test Sequel's optimistic write and background upload state machine in real-time.</p>
-            </div>
-
-            <div class="arch-explorer" style="text-align: center;">
-                <div style="margin-bottom: 2rem;">
-                    <div style="display: inline-block; text-align: left; background: var(--bg); padding: 1.5rem 2rem; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
-                        <div style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;">Entity Status State Machine</div>
-                        <div id="sim-status-badge" class="spec-value teal">SYNCED</div>
-                    </div>
-                </div>
-
-                <button id="sim-trigger-btn" class="btn-primary" style="margin-bottom: 1.5rem;">
-                    Simulate: User Taps "Mark Watched"
-                </button>
-
-                <div class="code-box" style="text-align: left; max-width: 800px; margin: 0 auto;">
-                    <div class="code-header">
-                        <span>Event Dispatch Log</span>
-                        <span style="color:var(--secondary)">Live Telemetry</span>
-                    </div>
-                    <pre><code id="sim-log-output">System idle. All local Room records are currently synchronized with Supabase.</code></pre>
-                </div>
-            </div>
+    <section id="features" class="section section--features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section__head-row">
+          <div class="section__head-col">
+            <h2 id="features-heading" class="section__head">Cine-Swipe, Roulette, and TMDB.</h2>
+          </div>
+          <p class="lead section__lead-col">Tools built to pick, log, and migrate a library without friction.</p>
         </div>
+
+        <div class="feature-grid">
+          <div class="feature-grid__item">
+            <h3 class="feature-grid__title">Cine-Swipe</h3>
+            <p class="feature-grid__text">Swipe mood decks to queue films locally and score series by season.</p>
+          </div>
+          <div class="feature-grid__item">
+            <h3 class="feature-grid__title">Watchlist Roulette</h3>
+            <p class="feature-grid__text">Filter by runtime and mood, then shake your phone to draw one pick.</p>
+          </div>
+          <div class="feature-grid__item">
+            <h3 class="feature-grid__title">Trending and air dates</h3>
+            <p class="feature-grid__text">Search TMDB, follow episode air dates, and check local streaming availability.</p>
+          </div>
+          <div class="feature-grid__item">
+            <h3 class="feature-grid__title">Fuzzy title matching</h3>
+            <p class="feature-grid__text">Import TV Time, Trakt, or Letterboxd files with automatic title disambiguation.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Database Schema & Supabase DDL -->
-    <section id="schema" class="section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Database & Cloud</span>
-                <h2 class="section-title">Supabase DDL & RLS Policies</h2>
-                <p class="section-desc">Production-grade PostgreSQL 15 schema ready for deployment in your Supabase SQL Editor.</p>
-            </div>
-
-            <div class="arch-explorer">
-                <div class="arch-layers" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 1.5rem;">
-                    <button class="arch-tab-btn schema-tab-btn active" data-schema-target="schema-wl">
-                        user_watchlist
-                        <span>Table & RLS</span>
-                    </button>
-                    <button class="arch-tab-btn schema-tab-btn" data-schema-target="schema-movies">
-                        watched_movies
-                        <span>Table & RLS</span>
-                    </button>
-                    <button class="arch-tab-btn schema-tab-btn" data-schema-target="schema-eps">
-                        watched_episodes
-                        <span>Table & RLS</span>
-                    </button>
-                    <button class="arch-tab-btn schema-tab-btn" data-schema-target="schema-revs">
-                        reviews
-                        <span>Table & RLS</span>
-                    </button>
-                </div>
-
-                <div class="arch-content">
-                    <div id="schema-wl" class="arch-panel schema-panel active">
-                        <div class="code-box" style="margin-top:0;">
-                            <div class="code-header">
-                                <span>user_watchlist.sql</span>
-                                <button class="copy-btn" data-copy-target="#code-sql-wl">Copy SQL</button>
-                            </div>
-                            <pre><code id="code-sql-wl">CREATE TABLE IF NOT EXISTS public.user_watchlist (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-    tmdb_id INTEGER NOT NULL,
-    media_type TEXT NOT NULL CHECK (media_type IN ('tv', 'movie')),
-    title TEXT NOT NULL,
-    poster_path TEXT,
-    added_at BIGINT NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-    CONSTRAINT user_watchlist_unique UNIQUE (user_id, tmdb_id, media_type)
-);
-
-ALTER TABLE public.user_watchlist ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Users can manage their own watchlist"
-ON public.user_watchlist FOR ALL
-USING (auth.uid() = user_id)
-WITH CHECK (auth.uid() = user_id);</code></pre>
-                        </div>
-                    </div>
-
-                    <div id="schema-movies" class="arch-panel schema-panel">
-                        <div class="code-box" style="margin-top:0;">
-                            <div class="code-header">
-                                <span>watched_movies.sql</span>
-                                <button class="copy-btn" data-copy-target="#code-sql-movies">Copy SQL</button>
-                            </div>
-                            <pre><code id="code-sql-movies">CREATE TABLE IF NOT EXISTS public.watched_movies (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-    tmdb_movie_id INTEGER NOT NULL,
-    title TEXT NOT NULL,
-    poster_path TEXT,
-    watched_at BIGINT NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-    CONSTRAINT watched_movies_user_tmdb_unique UNIQUE (user_id, tmdb_movie_id)
-);
-
-ALTER TABLE public.watched_movies ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Users can manage their watched movies"
-ON public.watched_movies FOR ALL
-USING (auth.uid() = user_id)
-WITH CHECK (auth.uid() = user_id);</code></pre>
-                        </div>
-                    </div>
-
-                    <div id="schema-eps" class="arch-panel schema-panel">
-                        <div class="code-box" style="margin-top:0;">
-                            <div class="code-header">
-                                <span>watched_episodes.sql</span>
-                                <button class="copy-btn" data-copy-target="#code-sql-eps">Copy SQL</button>
-                            </div>
-                            <pre><code id="code-sql-eps">CREATE TABLE IF NOT EXISTS public.watched_episodes (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-    show_id INTEGER NOT NULL,
-    media_type TEXT NOT NULL DEFAULT 'tv',
-    season_number INTEGER NOT NULL,
-    episode_number INTEGER NOT NULL,
-    episode_id INTEGER NOT NULL,
-    is_skipped BOOLEAN NOT NULL DEFAULT FALSE,
-    watched_at BIGINT NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-    CONSTRAINT watched_episodes_unique UNIQUE (user_id, show_id, season_number, episode_number)
-);
-
-ALTER TABLE public.watched_episodes ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Users can manage their watched episodes"
-ON public.watched_episodes FOR ALL
-USING (auth.uid() = user_id)
-WITH CHECK (auth.uid() = user_id);</code></pre>
-                        </div>
-                    </div>
-
-                    <div id="schema-revs" class="arch-panel schema-panel">
-                        <div class="code-box" style="margin-top:0;">
-                            <div class="code-header">
-                                <span>reviews.sql</span>
-                                <button class="copy-btn" data-copy-target="#code-sql-revs">Copy SQL</button>
-                            </div>
-                            <pre><code id="code-sql-revs">CREATE TABLE IF NOT EXISTS public.reviews (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-    media_id INTEGER NOT NULL,
-    media_type TEXT NOT NULL CHECK (media_type IN ('tv', 'movie')),
-    season_num INTEGER,
-    episode_num INTEGER,
-    rating INTEGER CHECK (rating >= 1 AND rating <= 10),
-    review_text TEXT,
-    is_rating_only BOOLEAN NOT NULL DEFAULT FALSE,
-    updated_at BIGINT NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
-CREATE UNIQUE INDEX IF NOT EXISTS idx_remote_reviews_movie_unique 
-ON public.reviews (user_id, media_id, media_type) 
-WHERE season_num IS NULL AND episode_num IS NULL;
-
-ALTER TABLE public.reviews ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Users can manage their reviews"
-ON public.reviews FOR ALL
-USING (auth.uid() = user_id)
-WITH CHECK (auth.uid() = user_id);</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section id="privacy" class="section section--ink" aria-labelledby="privacy-heading">
+      <div class="container split">
+        <div class="split__text--5">
+          <h2 id="privacy-heading" class="section__head">Private on Android by default.</h2>
+          <p class="section__body">Use guest mode on device, or enable optional row-isolated sync with one-tap deletion.</p>
+          <div class="inline-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+          </div>
         </div>
+
+        <div class="split__proof--7">
+          <dl class="spec-dl">
+            <div class="spec-dl__row">
+              <dt>Platform</dt>
+              <dd>Android 8.0 to 15</dd>
+            </div>
+            <div class="spec-dl__row">
+              <dt>Catalog</dt>
+              <dd>TMDB film and TV index</dd>
+            </div>
+            <div class="spec-dl__row">
+              <dt>Cloud sync</dt>
+              <dd>Optional, row-level isolated</dd>
+            </div>
+            <div class="spec-dl__row">
+              <dt>Ad trackers</dt>
+              <dd>None</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
     </section>
 
-    <!-- In-Depth Documentation Hub -->
-    <section id="docs" class="section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Knowledge Base</span>
-                <h2 class="section-title">Technical Documentation</h2>
-                <p class="section-desc">Authoritative guides, architecture decision records, and operational playbooks.</p>
+    <section id="download" class="section section--close" aria-labelledby="download-heading">
+      <div class="container">
+        <div class="section__rule split">
+          <div class="split__text--6">
+            <h2 id="download-heading" class="section__head">Start your watch ledger.</h2>
+            <p class="lead section__lead">Free on Google Play for Android 8.0 and up. Bring your existing history with you.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=dev.sequel.app" target="_blank" rel="noopener noreferrer">Download on Google Play</a>
             </div>
+          </div>
 
-            <div class="docs-grid">
-                <a href="#features" class="doc-card">
-                    <div>
-                        <div class="doc-card-badge">Features</div>
-                        <h3 class="doc-card-title">Feature Blueprint</h3>
-                        <p class="doc-card-desc">Cine-Swipe exploration, Red Pills rating matrix, personal analytics, and media library tracking.</p>
-                    </div>
-                    <div class="doc-card-link">Explore Features &rarr;</div>
-                </a>
-
-                <a href="#architecture" class="doc-card">
-                    <div>
-                        <div class="doc-card-badge">Architecture</div>
-                        <h3 class="doc-card-title">System Architecture</h3>
-                        <p class="doc-card-desc">Offline-first Clean Architecture, unidirectional state flow, and Compose UI navigation graph.</p>
-                    </div>
-                    <div class="doc-card-link">View Architecture &rarr;</div>
-                </a>
-
-                <a href="#sync-engine" class="doc-card">
-                    <div>
-                        <div class="doc-card-badge">Engine</div>
-                        <h3 class="doc-card-title">Offline Sync Engine</h3>
-                        <p class="doc-card-desc">WorkManager workers, APPEND_OR_REPLACE policy, and Last-Write-Wins conflict resolution.</p>
-                    </div>
-                    <div class="doc-card-link">Learn Sync Engine &rarr;</div>
-                </a>
-
-                <a href="#schema" class="doc-card">
-                    <div>
-                        <div class="doc-card-badge">Database</div>
-                        <h3 class="doc-card-title">Database & Migrations</h3>
-                        <p class="doc-card-desc">Room SQLite local database schema paired with cloud PostgreSQL Row-Level Security.</p>
-                    </div>
-                    <div class="doc-card-link">View Database &rarr;</div>
-                </a>
-
-                <a href="privacy.html" class="doc-card">
-                    <div>
-                        <div class="doc-card-badge">Security</div>
-                        <h3 class="doc-card-title">Security & Privacy</h3>
-                        <p class="doc-card-desc">Zero third-party commercial ad trackers, local data encryption, and one-tap account erasure.</p>
-                    </div>
-                    <div class="doc-card-link">Read Privacy Policy &rarr;</div>
-                </a>
-
-                <a href="https://play.google.com/store/apps/details?id=dev.sequel.app" class="doc-card">
-                    <div>
-                        <div class="doc-card-badge">Download</div>
-                        <h3 class="doc-card-title">Google Play Store</h3>
-                        <p class="doc-card-desc">Available for Android 8.0+ devices worldwide. Enroll in our closed testing community.</p>
-                    </div>
-                    <div class="doc-card-link">Get the App &rarr;</div>
-                </a>
+          <div class="split__proof--6">
+            <div class="sheet">
+              <div class="sheet__head">
+                <h3 class="sheet__title">Supported imports</h3>
+                <span class="sheet__edition">Lossless migration</span>
+              </div>
+              <table class="almanac-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Source</th>
+                    <th scope="col" class="col-right">Format</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Source" class="almanac-table__name">TV Time</td>
+                    <td data-label="Format" class="col-right">CSV</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Source" class="almanac-table__name">Trakt</td>
+                    <td data-label="Format" class="col-right">JSON, CSV</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Source" class="almanac-table__name">Letterboxd</td>
+                    <td data-label="Format" class="col-right">ZIP, CSV</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Source" class="almanac-table__name">Sequel Backup</td>
+                    <td data-label="Format" class="col-right">JSON</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <div class="footer-brand">
-                    <div class="nav-brand">
-                        <img src="assets/logo.jpg" alt="Sequel Logo" class="nav-logo" onerror="this.src='assets/playstore_icon.png'">
-                        <span class="nav-title">Sequel</span>
-                    </div>
-                    <p class="footer-text">
-                        Modern, offline-first media tracking built with Kotlin, Jetpack Compose, Room SQLite, Supabase, and TMDB.
-                    </p>
-                </div>
+  <footer class="colophon">
+    <div class="container colophon__inner">
+      <div class="colophon__main">
+        <div class="colophon__brand">Sequel</div>
+        <p class="colophon__text">Offline-first movie and TV tracking for Android. Uses the TMDB API for catalog metadata, not endorsed or certified by TMDB.</p>
+      </div>
+      <ul class="colophon__links">
+        <li><a href="#ledger">Ledger</a></li>
+        <li><a href="#compare">Compare</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=dev.sequel.app" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+      </ul>
+    </div>
+  </footer>
 
-                <div class="footer-nav-col">
-                    <h4>About & Legal</h4>
-                    <ul>
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#sync-engine">Privacy & Sync</a></li>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                        <li><a href="terms.html">Terms of Service</a></li>
-                        <li><a href="https://play.google.com/store/apps/details?id=dev.sequel.app">Google Play Store</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <span>&copy; 2026 Sequel Project. All rights reserved.</span>
-                <span>Crafted for film & television enthusiasts.</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="toast">Copied to clipboard!</div>
-
-    <script src="js/main.js"></script>
+  <script src="js/main.js"></script>
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
 </html>
