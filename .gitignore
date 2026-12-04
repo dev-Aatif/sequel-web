@@ -8,6 +8,11 @@ node_modules/
 
 # Tooling
 .hallmark/
+*.log
+
+# Editors
+.vscode/
+.idea/
 
 # OS
 .DS_Store
