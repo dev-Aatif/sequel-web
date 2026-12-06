@@ -6,9 +6,17 @@ node_modules/
 .env.*
 !.env.example
 
-# Tooling
+# Tooling & local agent artifacts
 .hallmark/
+graphify-out/
+.agent/
+.gemini/
+.claude/
+.cache/
+__pycache__/
+*.pyc
 *.log
+*.tmp
 
 # Editors
 .vscode/

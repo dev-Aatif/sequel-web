@@ -649,7 +649,9 @@ h3 {
 
 .spec-dl dd {
   margin: 0;
+  min-width: 0;
   color: var(--color-ink);
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 40rem) {
@@ -770,6 +772,13 @@ h3 {
   grid-column: 9 / span 4;
   position: sticky;
   top: var(--space-3xl);
+  min-width: 0;
+}
+
+.prose-aside .spec-dl__row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3xs);
+  padding-block: var(--space-sm);
 }
 
 .prose-body h2 {
@@ -800,6 +809,7 @@ h3 {
 .prose-body a {
   color: var(--color-ink);
   text-decoration-color: var(--color-accent);
+  overflow-wrap: anywhere;
 }
 
 .prose-body a:hover {

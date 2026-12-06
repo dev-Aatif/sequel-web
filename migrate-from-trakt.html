@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Ad-Free Trakt Alternative for Android — 1-Tap Import Guide</title>
+  <meta name="description" content="Looking for an ad-free Trakt alternative on Android? Export your Trakt JSON or CSV watch history and import it into Sequel locally in one tap.">
+  <link rel="canonical" href="https://dev-aatif.github.io/sequel-web/migrate-from-trakt.html">
+  <meta property="og:title" content="Free Ad-Free Trakt Alternative for Android — 1-Tap Import Guide">
+  <meta property="og:description" content="Import your Trakt JSON or CSV files into Sequel for fast, offline-first movie and TV tracking on Android—with zero ads and free lossless exports.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dev-aatif.github.io/sequel-web/migrate-from-trakt.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Export Trakt JSON or CSV and Import Into Sequel",
+    "description": "Step-by-step guide to exporting your Trakt watch history, ratings, and watchlist in JSON or CSV format and importing them into Sequel on Android.",
+    "totalTime": "PT3M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Sequel for Android"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Open Trakt Settings and Data Export",
+        "text": "Sign in to Trakt on the web and open Settings > Your Data (or Export) to download your watched history, ratings, and watchlist."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Save your Trakt JSON or CSV file to Android",
+        "text": "Download the exported JSON or CSV archive (or ZIP export) to your Android phone."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Open Sequel on Android",
+        "text": "Install Sequel from Google Play and start the onboarding import flow or open Settings > Import Data."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Import Trakt history in 1 tap",
+        "text": "Choose Trakt as your source, select your JSON or CSV file, and let Sequel restore your movies, shows, episodes, and ratings locally."
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="nav-brand" href="index.html" aria-label="Sequel home">
+        <svg class="nav-brand__mark" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+          <path d="M5 4h11v4h-3V6.5H8v5h8.5v2H5V4z" fill="currentColor"/>
+          <path d="M19 20H8v-4h3v1.5h5v-5H7.5v-2H19V20z" fill="currentColor"/>
+          <rect x="6" y="7" width="1.5" height="2" fill="currentColor"/>
+          <rect x="16.5" y="15" width="1.5" height="2" fill="currentColor"/>
+        </svg>
+        <span>Sequel</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+
+      <nav aria-label="Primary">
+        <ul id="nav-menu" class="nav-links">
+          <li><a class="nav-link" href="index.html#features">Features</a></li>
+          <li><a class="nav-link" href="index.html#privacy">Privacy</a></li>
+          <li><a class="nav-link" href="privacy.html">Privacy Policy</a></li>
+          <li><a class="nav-link" href="terms.html">Terms</a></li>
+          <li><a class="nav-link nav-link--action" href="https://play.google.com/store/apps/details?id=dev.sequel.app&amp;listing=trakt-letterboxd&amp;referrer=utm_source%3Dsequel_web%26utm_medium%3Dseo%26utm_campaign%3Dtrakt_guide" target="_blank" rel="noopener noreferrer">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="prose-hero" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">An ad-free Trakt alternative built offline.</h1>
+        <p class="lead section__lead">Keep every movie, show, episode, and rating from Trakt without paywalled basics, ad clutter, or waiting on remote APIs. Import your Trakt JSON or CSV in one tap.</p>
+        <p class="prose-hero__date">Trakt Alternative for Android · JSON &amp; CSV Import · Updated 2026</p>
+        <div class="download__actions">
+          <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=dev.sequel.app&amp;listing=trakt-letterboxd&amp;referrer=utm_source%3Dsequel_web%26utm_medium%3Dseo%26utm_campaign%3Dtrakt_guide" target="_blank" rel="noopener noreferrer">Get Sequel on Google Play</a>
+          <a class="btn btn--quiet" href="#export-steps">Read export steps</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="export-steps" class="section section--tight" aria-labelledby="export-heading">
+      <div class="container">
+        <div class="section__head-row">
+          <div class="section__head-col">
+            <h2 id="export-heading" class="section__head">Export your Trakt JSON or CSV.</h2>
+          </div>
+          <p class="lead section__lead-col">Grab your Trakt watch history, ratings, and watchlist files before switching—Sequel supports both JSON and CSV formats.</p>
+        </div>
+
+        <div class="feature-rows">
+          <div class="feature-row">
+            <h3 class="feature-row__title">01. Open Trakt data settings</h3>
+            <p class="feature-row__text">Sign in to Trakt in your browser and open <strong>Settings &rarr; Your Data</strong> (or your account privacy export section) to generate an export of your library.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-row__title">02. Download JSON or CSV files</h3>
+            <p class="feature-row__text">Save your exported Trakt <strong>.json</strong>, <strong>.csv</strong>, or bundled <strong>.zip</strong> files (covering watched movies, episodes, ratings, and watchlist items) to your Android device.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-row__title">03. Keep your TMDB &amp; Trakt IDs</h3>
+            <p class="feature-row__text">Trakt exports include clean titles, release years, and catalog IDs—making Sequel’s local matching fast and accurate even across large multi-year libraries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="import-guide" class="section--band" aria-labelledby="import-heading">
+      <div class="container split">
+        <div class="split__text--5">
+          <h2 id="import-heading" class="section__head">1-tap import into Sequel.</h2>
+          <p class="section__body">Open Sequel on Android and select your Trakt JSON or CSV file during onboarding or anytime from <strong>Settings &rarr; Import Data</strong>.</p>
+          <p class="section__body">Your movies, TV series, episode check-ins, ratings, and watchlist items are written directly into your local device database—ready to browse offline immediately.</p>
+        </div>
+
+        <div class="split__proof--7">
+          <dl class="spec-dl">
+            <div class="spec-dl__row">
+              <dt>Where to start</dt>
+              <dd>Onboarding screen or <strong>Settings &rarr; Import Data</strong></dd>
+            </div>
+            <div class="spec-dl__row">
+              <dt>Accepted files</dt>
+              <dd>Trakt <code>.json</code>, <code>.csv</code>, or export <code>.zip</code></dd>
+            </div>
+            <div class="spec-dl__row">
+              <dt>What transfers</dt>
+              <dd>Watched movies, TV shows, episodes, ratings, and watchlist</dd>
+            </div>
+            <div class="spec-dl__row">
+              <dt>Title matching</dt>
+              <dd>ID lookup + automatic fuzzy title disambiguation</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-sequel" class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section__head-row">
+          <div class="section__head-col">
+            <h2 id="why-heading" class="section__head">Why switch from Trakt to Sequel.</h2>
+          </div>
+          <p class="lead section__lead-col">A private, offline movie and TV tracker engineered for Android speed—no ads, no trackers, and no data hostage-taking.</p>
+        </div>
+
+        <div class="feature-rows">
+          <div class="feature-row">
+            <h3 class="feature-row__title">100% offline-first local storage</h3>
+            <p class="feature-row__text">Your watchlist, episode progress, and logs live on your Android device in a local SQLite database. Search, filter, and log in under 10 ms even without signal.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-row__title">Zero ads and zero ad SDK trackers</h3>
+            <p class="feature-row__text">Sequel is built without ad networks, behavioral tracking SDKs, or data brokers—keeping your watch habits strictly yours.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-row__title">0.5–10.0 3D Red Pill ratings</h3>
+            <p class="feature-row__text">Rate movies and TV shows on a crisp 0.5–10.0 scale with Sequel’s 3D Red Pill rating selector, preserving precision from your Trakt 1–10 ratings.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-row__title">Mount Rushmore Top 4 showcase</h3>
+            <p class="feature-row__text">Pin your Mount Rushmore Top 4 films or series as a personal showcase at the top of your profile.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-row__title">Private on-device Cinephile DNA</h3>
+            <p class="feature-row__text">See your viewing streaks, rating distribution, and genre tendencies computed entirely on-device—never mined on ad servers.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-row__title">Free forever locally + lossless export</h3>
+            <p class="feature-row__text">Local tracking, ratings, stats, and lossless JSON/CSV exports are free forever—including Trakt ZIP and Letterboxd CSV formats. Optional <strong>Sequel Pro</strong> powers automatic multi-device cloud sync.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section section--close" aria-labelledby="cta-heading">
+      <div class="container split">
+        <div class="split__text--6">
+          <h2 id="cta-heading" class="section__head">Own your watch history.</h2>
+          <p class="lead section__lead">Download Sequel free on Google Play for Android 8.0 and up, and bring your Trakt library offline in one tap.</p>
+          <div class="download__actions">
+            <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=dev.sequel.app&amp;listing=trakt-letterboxd&amp;referrer=utm_source%3Dsequel_web%26utm_medium%3Dseo%26utm_campaign%3Dtrakt_guide" target="_blank" rel="noopener noreferrer">Download Sequel on Google Play</a>
+            <a class="btn btn--quiet" href="index.html">Back to Sequel home</a>
+          </div>
+        </div>
+
+        <div class="split__proof--6">
+          <div class="well">
+            <div class="well__head">
+              <h3 class="well__title">More migration guides</h3>
+              <span class="well__meta">Switch in 1 tap</span>
+            </div>
+            <table class="data-table data-table--imports">
+              <thead>
+                <tr>
+                  <th scope="col">Guide</th>
+                  <th scope="col" class="col-right">Format</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="data-table__name"><a href="migrate-from-tv-time.html">Migrate from TV Time</a></td>
+                  <td class="col-right">ZIP, CSV</td>
+                </tr>
+                <tr>
+                  <td class="data-table__name"><a href="migrate-from-letterboxd.html">Migrate from Letterboxd</a></td>
+                  <td class="col-right">ZIP, CSV</td>
+                </tr>
+                <tr>
+                  <td class="data-table__name"><a href="index.html">Sequel Overview</a></td>
+                  <td class="col-right">Home</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mast-footer">
+    <div class="container">
+      <div class="mast-footer__wordmark">Sequel</div>
+      <div class="mast-footer__grid">
+        <ul class="mast-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="migrate-from-tv-time.html">TV Time Import</a></li>
+          <li><a href="migrate-from-trakt.html">Trakt Import</a></li>
+          <li><a href="migrate-from-letterboxd.html">Letterboxd Import</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=dev.sequel.app" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+        </ul>
+        <p class="mast-footer__note">Offline-first movie and TV tracking for Android. Uses the TMDB API for catalog metadata, not endorsed or certified by TMDB.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev-aatif.github.io/sequel-web/sitemap.xml
